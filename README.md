@@ -1,45 +1,28 @@
-# mcp-multi-ia
+# Skills
 
-Skill para o Claude Code: um passo a passo para criar, revisar ou consertar um
-servidor MCP remoto que precisa conectar em mais de uma IA (Claude, Gemini, ChatGPT
-e outras).
+Minhas skills para o [Claude Code](https://claude.com/claude-code). Cada pasta é uma
+skill independente.
 
-Um MCP que conecta no Claude não está pronto para as outras. Cada IA registra
-endereços de retorno diferentes, envia o HTTP de um jeito e trata a renovação do
-token com regras próprias. Esta skill reúne o que foi lido na documentação oficial e
-o que foi visto nos logs de um servidor real, com a origem de cada informação.
+| Skill | Para que serve |
+|---|---|
+| [`mcp-multi-ia`](mcp-multi-ia/) | Criar, revisar ou consertar um servidor MCP remoto que precisa conectar no Claude, no Gemini, no ChatGPT e em outras IAs |
 
 ## Instalar
 
-```bash
-git clone https://github.com/ale-kop/mcp-multi-ia.git ~/.claude/skills/mcp-multi-ia
-```
-
-Depois, no Claude Code, peça algo como "revise meu servidor MCP para funcionar no
-Gemini e no ChatGPT", ou chame `/mcp-multi-ia`.
-
-Para atualizar: `git -C ~/.claude/skills/mcp-multi-ia pull`.
-
-## O que tem aqui
-
-- [`SKILL.md`](SKILL.md): o passo a passo (transporte, OAuth, rede, ferramentas, log
-  e testes).
-- [`references/clientes.md`](references/clientes.md): o que cada IA exige, com fonte e
-  data.
-- [`references/diagnostico.md`](references/diagnostico.md): como achar a etapa que
-  falhou e a causa.
-- [`scripts/probe.py`](scripts/probe.py): confere um servidor de fora. Também funciona
-  sem o Claude, só com Python 3:
+Clone o repositório onde preferir e crie um link para cada skill que quiser usar:
 
 ```bash
-python3 scripts/probe.py https://exemplo.com/mcp
+git clone https://github.com/ale-kop/skills.git ~/ale-kop-skills
+mkdir -p ~/.claude/skills
+ln -s ~/ale-kop-skills/mcp-multi-ia ~/.claude/skills/mcp-multi-ia
 ```
 
-Ele não altera dados, mas faz chamadas sem login ao MCP e ao endpoint de token. Use em
-servidores seus ou que você tenha autorização para testar.
+Para atualizar: `git -C ~/ale-kop-skills pull`.
 
-## Limites
+Sem link, copie a pasta da skill para `~/.claude/skills/` (todos os projetos) ou para
+`.claude/skills/` dentro de um projeto.
 
-As observações vêm de um servidor (Laravel, Apache e PHP-FPM) e de poucos dias, em
-dezembro de 2026. As regras das IAs mudam: confira a documentação oficial, indicada em
-`references/clientes.md`, antes de fixar um endereço ou uma regra.
+## Adicionar uma skill
+
+Crie uma pasta com o nome da skill e um `SKILL.md` dentro, com `name` e `description`
+no cabeçalho, e inclua uma linha na tabela acima.
