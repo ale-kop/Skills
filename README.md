@@ -26,3 +26,7 @@ Sem link, copie a pasta da skill para `~/.claude/skills/` (todos os projetos) ou
 
 Crie uma pasta com o nome da skill e um `SKILL.md` dentro, com `name` e `description`
 no cabeçalho, e inclua uma linha na tabela acima.
+
+## Licença
+
+[MIT](LICENSE).
